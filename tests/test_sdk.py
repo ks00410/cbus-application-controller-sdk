@@ -108,6 +108,13 @@ class Floors(unittest.TestCase):
             self.assertEqual([o["object"] for o in self.f.floors[455]["main"]], [484])
             self.assertTrue(os.listdir(d), "a backup was written first")
 
+    def test_objects_without_an_object_field_are_skipped(self):
+        # labels and images on a real floor have no "object" key (seen on the controller, 2026-12-30)
+        self.f.floors[455]["main"].append({"id": 9, "type": 6, "name": "A label"})
+        self.assertEqual(vis.links_to(self.f, 470, items=[455]), [(455, "Menu: Climate")])
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(deploy.retarget_links(self.f, 455, 470, 484, backup_folder=d), 1)
+
     def test_links_to_finds_the_menu_link(self):
         self.assertEqual(vis.links_to(self.f, 470, items=[455]), [(455, "Menu: Climate")])
 
