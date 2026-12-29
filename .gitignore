@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+# never commit credentials, backups of user.secrets or exports
+backups/
+*.secret
+.env

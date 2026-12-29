@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbus-ac"
+version = "0.1.0"
+description = "Python SDK for the admin and live-bus interfaces of the Schneider SpaceLogic C-Bus Application Controller (5500AC / 5500NAC)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["PyNaCl>=1.5"]
+keywords = ["c-bus", "cbus", "schneider", "spacelogic", "5500AC", "5500NAC", "logicmachine", "scada"]
+
+[project.scripts]
+cbus-ac = "cbus_ac.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
