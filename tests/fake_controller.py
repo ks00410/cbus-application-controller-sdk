@@ -88,6 +88,10 @@ class FakeController:
             else:
                 self.scripts[int(d["id"])]["script"] = fields["script"]
             return b'{"success":true}'
+        if path == "/scada-main/buildings/delete":
+            # the real controller answers an EMPTY body when the delete works (seen on firmware 2.3.0)
+            self.floors.pop(int(json.loads(fields["data"])["id"]), None)
+            return b""
         if path.endswith("/main") and "buildings" in path:
             rows = [dict(id="3-%d" % k, name=v["name"]) for k, v in self.floors.items() if not v.get("layout_item")]
             rows += [dict(id="0-%d" % k, name=v["name"]) for k, v in self.floors.items() if v.get("layout_item")]

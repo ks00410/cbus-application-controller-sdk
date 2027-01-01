@@ -72,7 +72,8 @@ def import_item(c: Controller, tar: bytes, *, building: int = 3, kind: str = "fl
 def delete_item(c: Controller, item_id: int) -> None:
     """Delete a floor or widget. Check nothing links to it first (``links_to``) and export a backup."""
     if c._record("/scada-main/buildings/delete", "item %d" % item_id):
-        c.post_data("/scada-main/buildings/delete", {"id": item_id, "mode": "floor"})
+        # The controller answers an empty body (not JSON) when the delete worked, so the reply is not checked: the listing is.
+        c.post_form("/scada-main/buildings/delete", {"data": json.dumps({"id": item_id, "mode": "floor"})})
         if item_id in _all_numbers(c):
             raise ControllerError("item %d is still listed after the delete" % item_id)
 
